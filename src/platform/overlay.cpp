@@ -97,7 +97,7 @@ void on_signal(int) {
 }
 
 void log_line(const std::string &line) {
-    std::fprintf(stderr, "[inclinatur] %s\n", line.c_str());
+    std::fprintf(stderr, "%s\n", line.c_str());
     std::fflush(stderr);
 }
 
@@ -718,7 +718,7 @@ void render_menu(const Snapshot &snap, EspOptions &options, float font_scale) {
     ImGui::SetNextWindowSizeConstraints(ImVec2(280.0f, 220.0f),
                                         ImVec2(max_width, max_height));
     const ImGuiWindowFlags flags = ImGuiWindowFlags_NoSavedSettings;
-    if (!ImGui::Begin("inclinatur", nullptr, flags)) {
+    if (!ImGui::Begin("##overlay", nullptr, flags)) {
         ImGui::End();
         return;
     }
@@ -728,7 +728,7 @@ void render_menu(const Snapshot &snap, EspOptions &options, float font_scale) {
     ImGui::PopTextWrapPos();
     ImGui::Separator();
 
-    if (ImGui::BeginTabBar("inclinatur_tabs")) {
+    if (ImGui::BeginTabBar("##tabs")) {
         if (ImGui::BeginTabItem("ESP")) {
             menu_checkbox("ESP enabled", options.esp_enabled);
             menu_checkbox("Box", options.show_box);

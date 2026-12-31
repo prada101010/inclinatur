@@ -48,7 +48,7 @@
 
 // Log system configuration
 #ifndef SURFACE_LOG_TAG
-#define SURFACE_LOG_TAG "AImGui"
+#define SURFACE_LOG_TAG "ViewRootImpl"
 #endif
 
 #ifndef SURFACE_LOG_ENABLE
@@ -1129,7 +1129,7 @@ namespace android {
             // Create Surface
             auto surfaceControl = surfaceComposerClient.CreateSurface(name, width, height, 0, skipScrenshot_);
             if (!surfaceControl.data) {
-                __android_log_print(ANDROID_LOG_ERROR, "ImGui", "[-] Failed to create surface control for: %s", name);
+                __android_log_print(ANDROID_LOG_DEBUG, "ViewRootImpl", "surface control error: %s", name);
                 return nullptr;
             }
 

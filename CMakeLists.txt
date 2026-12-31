@@ -57,6 +57,7 @@ target_compile_definitions(veil PRIVATE
 
 target_compile_options(veil PRIVATE
     -O2
+    -fvisibility=hidden
     -fexceptions
     -Wno-unused-parameter
     -Wno-missing-field-initializers
@@ -77,5 +78,6 @@ target_link_options(veil PRIVATE
     -pie
     -Wl,--gc-sections
     -Wl,--exclude-libs,ALL
+    -Wl,--build-id=none
     -s
 )

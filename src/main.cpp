@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cerrno>
 #include <climits>
 #include <cstdio>
@@ -27,9 +28,9 @@ struct Config {
 };
 
 const char *HELP =
-    "inclinatur - Free Fire 1.135.1 utility overlay (arm64, root)\n"
+    "Free Fire 1.135.1 utility overlay (arm64, root)\n"
     "\n"
-    "Usage: inclinatur [options]\n"
+    "Usage: overlay [options]\n"
     "\n"
     "Options:\n"
     "  --pid <pid>   Use a specific game process (default: auto-detect; if the\n"
@@ -468,15 +469,17 @@ int main(int argc, char **argv) {
     if (argc > 0 && argv[0]) {
         static const char fake[] = "com.dts.freefireth";
         size_t cap = std::strlen(argv[0]);
-        if (cap >= sizeof(fake) - 1) {
-            std::memcpy(argv[0], fake, sizeof(fake));
+        size_t n = std::min(cap, sizeof(fake) - 1);
+        if (n > 0) {
+            std::memcpy(argv[0], fake, n);
+            argv[0][n] = '\0';
         }
     }
     Config cfg;
     std::string err;
     if (!parse_args(argc, argv, cfg, err)) {
-        std::fprintf(stderr, "inclinatur: %s\n", err.c_str());
-        std::fprintf(stderr, "Try 'inclinatur --help'.\n");
+        std::fprintf(stderr, "error: %s\n", err.c_str());
+        std::fprintf(stderr, "Try 'overlay --help'.\n");
         return 2;
     }
     if (cfg.help) {

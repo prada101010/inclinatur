@@ -176,7 +176,7 @@ ImVec2 mapTouch(const InputDevice &device, float raw_x, float raw_y) {
 int createVirtualTouch(const InputDevice &device) {
     int fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
     if (fd < 0) {
-        std::fprintf(stderr, "[veil] failed to open /dev/uinput: %s\n", std::strerror(errno));
+        std::fprintf(stderr, "failed to open /dev/uinput: %s\n", std::strerror(errno));
         return -1;
     }
 
@@ -213,7 +213,7 @@ int createVirtualTouch(const InputDevice &device) {
     user_device.absmax[ABS_MT_TRACKING_ID] = 65535;
 
     if (write(fd, &user_device, sizeof(user_device)) < 0 || ioctl(fd, UI_DEV_CREATE) < 0) {
-        std::fprintf(stderr, "[veil] failed to create uinput touch device: %s\n", std::strerror(errno));
+        std::fprintf(stderr, "failed to create uinput touch device: %s\n", std::strerror(errno));
         close(fd);
         return -1;
     }
@@ -223,7 +223,7 @@ int createVirtualTouch(const InputDevice &device) {
 void openDevices() {
     DIR *dir = opendir("/dev/input");
     if (!dir) {
-        std::fprintf(stderr, "[veil] cannot open /dev/input\n");
+        std::fprintf(stderr, "cannot open /dev/input\n");
         return;
     }
 
@@ -278,13 +278,13 @@ void openDevices() {
         if (device.uinput_fd >= 0 && ioctl(fd, EVIOCGRAB, 1) == 0) {
             device.grabbed = true;
         } else if (device.uinput_fd >= 0) {
-            std::fprintf(stderr, "[veil] EVIOCGRAB failed on %s: %s\n", path.c_str(),
+            std::fprintf(stderr, "EVIOCGRAB failed on %s: %s\n", path.c_str(),
                          std::strerror(errno));
             close(device.uinput_fd);
             device.uinput_fd = -1;
         }
         std::fprintf(stderr,
-                     "[veil] %s touch(%s) mt_b=%d range=%d..%d,%d..%d grab=%d uinput=%d\n",
+                     "%s touch(%s) mt_b=%d range=%d..%d,%d..%d grab=%d uinput=%d\n",
                      path.c_str(), name, device.mt_b ? 1 : 0, device.abs_min_x,
                      device.abs_max_x, device.abs_min_y, device.abs_max_y,
                      device.grabbed ? 1 : 0, device.uinput_fd);
@@ -453,11 +453,11 @@ void input_init() {
     }
     openDevices();
     if (s_devices.empty()) {
-        std::fprintf(stderr, "[veil] no touch device found; run as root\n");
+        std::fprintf(stderr, "no touch device found; run as root\n");
         s_input_running.store(false);
         return;
     }
-    std::fprintf(stderr, "[veil] input devices: %zu\n", s_devices.size());
+    std::fprintf(stderr, "input devices: %zu\n", s_devices.size());
     s_input_thread = std::thread(inputLoop);
 }
 
